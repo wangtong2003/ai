@@ -210,6 +210,7 @@ export interface ProcessConfig {
   performance_log_every: number;
   trigger_word: string | null;
   device: string;
+  hf_cache_folder?: string;
   network?: NetworkConfig;
   slider?: SliderConfig;
   save: SaveConfig;

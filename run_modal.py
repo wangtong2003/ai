@@ -120,7 +120,12 @@ def main(config_file_list_str: str, recover: bool = False, name: str = None):
     for config_file in config_file_list:
         try:
             job = get_job(config_file, name)
-            
+
+            hf_cache_folder = job.config['process'][0].get('hf_cache_folder')
+            if hf_cache_folder:
+                os.environ["HUGGINGFACE_HUB_CACHE"] = os.path.join(hf_cache_folder, "hub")
+                os.environ["HF_HOME"] = hf_cache_folder
+
             job.config['process'][0]['training_folder'] = MOUNT_DIR
             os.makedirs(MOUNT_DIR, exist_ok=True)
             print(f"Training outputs will be saved to: {MOUNT_DIR}")

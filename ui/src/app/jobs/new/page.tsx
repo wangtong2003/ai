@@ -97,6 +97,9 @@ export default function TrainingForm() {
   useEffect(() => {
     if (isSettingsLoaded) {
       setJobConfig(settings.TRAINING_FOLDER, 'config.process[0].training_folder');
+      if (settings.HF_CACHE_FOLDER) {
+        setJobConfig(settings.HF_CACHE_FOLDER, 'config.process[0].hf_cache_folder');
+      }
     }
   }, [settings, isSettingsLoaded]);
 

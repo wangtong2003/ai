@@ -40,6 +40,7 @@ export const defaultJobConfig: JobConfig = {
         device: 'cuda',
         trigger_word: null,
         performance_log_every: 10,
+        hf_cache_folder: 'home',
         network: {
           type: 'lora',
           linear: 32,
