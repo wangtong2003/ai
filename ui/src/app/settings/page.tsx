@@ -108,6 +108,25 @@ export default function Settings() {
                     placeholder="Enter datasets folder path"
                   />
                 </div>
+
+                <div>
+                  <label htmlFor="HF_CACHE_FOLDER" className="block text-sm font-medium mb-2">
+                    Hugging Face Cache Folder
+                    <div className="text-gray-500 text-sm ml-1">
+                      Specify the folder where Hugging Face models will be saved when downloaded. If blank, it will use
+                      the default cache location.
+                    </div>
+                  </label>
+                  <input
+                    type="text"
+                    id="HF_CACHE_FOLDER"
+                    name="HF_CACHE_FOLDER"
+                    value={settings.HF_CACHE_FOLDER}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-gray-600 focus:border-transparent"
+                    placeholder="Enter Hugging Face cache folder path"
+                  />
+                </div>
               </div>
             </div>
           </div>

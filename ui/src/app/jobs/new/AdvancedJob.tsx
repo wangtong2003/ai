@@ -113,6 +113,9 @@ export default function AdvancedJob({ jobConfig, setJobConfig, settings }: Props
           parsed.config.process[0].training_folder = settings.TRAINING_FOLDER;
           parsed.config.process[0].device = 'cuda';
           parsed.config.process[0].performance_log_every = 10;
+          if (settings.HF_CACHE_FOLDER) {
+            parsed.config.process[0].hf_cache_folder = settings.HF_CACHE_FOLDER;
+          }
         } catch (e) {
           console.warn(e);
         }
